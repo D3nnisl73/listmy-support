@@ -1,159 +1,103 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nudge — Integritetspolicy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListMy — Integritetspolicy</title>
 <style>
-  :root {
-    --paper: #F7F4EC;
-    --deep-green: #2C4E3B;
-    --sage-green: #3E6B52;
-    --amber: #E2954B;
-    --route-gray: #C7BFA6;
-    --ink: #3A362E;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    line-height: 1.65;
-  }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; }
-  header { margin-bottom: 40px; }
-  .logotype {
-    font-family: Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-size: 42px;
-    color: var(--deep-green);
-    margin: 0;
-  }
-  .updated { color: var(--sage-green); font-size: 14px; margin-top: 6px; }
-  h2 { font-size: 19px; color: var(--deep-green); margin: 40px 0 10px; }
-  p, li { font-size: 16px; max-width: 62ch; }
-  ul { padding-left: 22px; }
-  .card {
-    background: #FFFFFF;
-    border: 1px solid var(--route-gray);
-    border-radius: 14px;
-    padding: 24px 28px;
-    margin-top: 12px;
-  }
-  .email-button {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 13px 28px;
-    background: var(--sage-green);
-    color: var(--paper);
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
-  th, td { text-align: left; padding: 8px 10px; font-size: 14px; border-bottom: 1px solid var(--route-gray); }
-  th { color: var(--deep-green); }
-  footer {
-    margin-top: 72px;
-    padding-top: 24px;
-    border-top: 1px solid var(--route-gray);
-    font-size: 13px;
-    color: var(--sage-green);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #1C1B18; --ink: #EDE9DF; }
-    .card { background: #26241F; border-color: #423E33; }
-    th, td { border-color: #423E33; }
-  }
+  :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 96px; }
+  header { margin-bottom:40px; }
+  .lang { float:right; font-size:14px; }
+  .lang a { color:var(--sage-green); }
+  .logotype { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:42px; color:var(--deep-green); margin:0; }
+  .logotype a { color:inherit; text-decoration:none; }
+  .tagline { margin:6px 0 0; color:var(--sage-green); font-size:16px; }
+  h1 { font-size:26px; color:var(--deep-green); margin:0 0 4px; }
+  .updated { color:var(--sage-green); font-size:14px; margin:0 0 24px; }
+  h2 { font-size:20px; color:var(--deep-green); margin:40px 0 10px; }
+  h3 { font-size:16px; color:var(--deep-green); margin:24px 0 4px; }
+  p, li { font-size:16px; }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--route-gray); }
+  th { color:var(--deep-green); }
+  .card { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:20px 22px; margin:20px 0; }
+  .btn { display:inline-block; background:var(--deep-green); color:#fff; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600; }
+  a { color:var(--deep-green); }
+  footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
+  @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <p class="logotype">Nudge</p>
-      <p class="updated">Integritetspolicy — senast uppdaterad 2026</p>
-    </header>
+<div class="wrap">
+<header>
+  <span class="lang"><a href="en/privacy.html" hreflang="en">English</a></span>
+  <p class="logotype"><a href="./">ListMy</a></p>
+  <p class="tagline">Inköpslistan som vet var du är</p>
+</header>
 
-    <p>
-      Nudge är byggd för att fungera med så lite datainsamling som möjligt.
-      Den här sidan förklarar exakt vilken information appen använder, var
-      den lagras, och vad som aldrig samlas in.
-    </p>
+<h1>Integritetspolicy</h1>
+<p class="updated">Senast uppdaterad 22 november 2026</p>
 
-    <h2>Vad Nudge samlar in</h2>
-    <div class="card">
-      <table>
-        <tr><th>Data</th><th>Varför</th><th>Var den lagras</th></tr>
-        <tr>
-          <td>Din plats</td>
-          <td>För att skicka en påminnelse när du är nära en butik på din lista</td>
-          <td>Endast på din enhet, eller i ditt eget iCloud-konto om du delar en lista</td>
-        </tr>
-        <tr>
-          <td>Dina listor och varor</td>
-          <td>Kärnfunktionen i appen</td>
-          <td>Ditt eget iCloud-konto (Apple CloudKit)</td>
-        </tr>
-        <tr>
-          <td>Kameraflöde vid skanning</td>
-          <td>Läsa av recept och streckkoder</td>
-          <td>Bearbetas direkt på enheten — sparas eller skickas aldrig någonstans</td>
-        </tr>
-        <tr>
-          <td>Streckkodsnummer</td>
-          <td>Slå upp produktnamn</td>
-          <td>Skickas till Open Food Facts (öppen, gratis produktdatabas) — bara själva
-            siffrorna, ingen personlig information</td>
-        </tr>
-      </table>
-    </div>
+<p>ListMy är byggd för att fungera med så lite data som möjligt. <strong>Utvecklaren samlar inte in några uppgifter om dig.</strong> Det finns ingen egen server, ingen reklam, ingen spårning och inget konto att skapa. Den här sidan beskriver vad appen använder, var det sparas och vilka tjänster appen kontaktar.</p>
 
-    <h2>Vad Nudge INTE gör</h2>
-    <div class="card">
-      <ul>
-        <li>Ingen reklam, ingen spårning för marknadsföringssyfte</li>
-        <li>Säljer eller delar aldrig din data med tredje part</li>
-        <li>Ingen egen server — all din data lagras i ditt eget Apple-konto, inte hos oss</li>
-        <li>Text du skriver in i appen (varunamn, listnamn) skickas aldrig till någon
-          extern databas — bara den skannade streckkoden gör det, i förekommande fall</li>
-      </ul>
-    </div>
+<h2>Var din data sparas</h2>
+<p>Dina listor, varor, recept, samlingar, matsedel, skafferi, drycker, taggar och inställningar sparas på din enhet och i <strong>ditt eget iCloud-konto</strong> (Apple CloudKit), så att de synkas mellan dina enheter. Utvecklaren har ingen åtkomst till din iCloud-data. Apples villkor och integritetspolicy gäller för iCloud.</p>
 
-    <h2>AI-funktioner</h2>
-    <p>
-      Den automatiska kategoriseringen av varor använder Apples Foundation
-      Models — en språkmodell som körs helt på din enhet. Ingenting skickas
-      över internet för den här funktionen.
-    </p>
+<h2>Vad appen använder</h2>
+<table>
+<thead><tr><th>Uppgift</th><th>Varför</th><th>Var den hanteras</th></tr></thead>
+<tbody>
+<tr><td>Plats</td><td>Påminna dig när du är nära en butik med varor kvar på listan, och visa butiker nära dig.</td><td>Bara på din enhet. Din position skickas aldrig till utvecklaren. Adresser du sparar (t.ex. hem och jobb) sparas i ditt iCloud.</td></tr>
+<tr><td>Kamera och bilder</td><td>Läsa streckkoder, etiketter och recept, och spara bilder på recept, varor och flaskor.</td><td>Analysen görs på enheten. Bilder du sparar lagras i ditt iCloud.</td></tr>
+<tr><td>Mikrofon och tal</td><td>Lägga till varor med rösten.</td><td>Apples taligenkänning. Beroende på enhet och språk kan ljudet behandlas av Apple.</td></tr>
+<tr><td>Kontakter</td><td>Välja en kontakt, t.ex. för en födelsedag.</td><td>Bara den kontakt du väljer, och bara namnet och datumet sparas, i ditt iCloud. Appen läser inte dina övriga kontakter.</td></tr>
+<tr><td>AI-funktioner</td><td>Tolka recept, föreslå kategorier och liknande.</td><td>Apples Foundation Models, som körs på enheten. Inget skickas över internet för detta.</td></tr>
+<tr><td>Översättning</td><td>Översätta recept.</td><td>Apples översättning på enheten.</td></tr>
+<tr><td>Köp i appen</td><td>Låsa upp Recept och Dryck.</td><td>Hanteras helt av Apple. Utvecklaren får inga betaluppgifter.</td></tr>
+</tbody>
+</table>
 
-    <h2>Delning med andra</h2>
-    <p>
-      Delar du en lista med en annan person sker det via Apples egen CloudKit-
-      delningsfunktion. Den personen får då tillgång till den specifika listan
-      du valt att dela — inget annat i appen.
-    </p>
+<h2>Tjänster som appen kontaktar</h2>
+<p>Appen skickar bara det som behövs för funktionen, direkt från din enhet, och aldrig ditt namn, din e-post eller din position.</p>
+<ul>
+<li><strong>Webbsidor du delar eller klistrar in.</strong> När du sparar ett recept från en länk (t.ex. från Safari eller Instagram) hämtar appen just den sidan för att läsa ut receptet.</li>
+<li><strong>Open Food Facts</strong> (öppen produktdatabas). När du skannar en streckkod skickas streckkodens siffror för att slå upp produktnamnet.</li>
+<li><strong>Delad streckkodsdatabas i iCloud.</strong> När du kopplar ett namn till en streckkod sparas streckkoden och produktnamnet i appens gemensamma, offentliga databas i Apples iCloud, så att andra användare får träff. Inga personuppgifter sparas där.</li>
+<li><strong>Butikskedjors webbplatser.</strong> När du hämtar en dryck med varunummer eller länk hämtas produktsidan från kedjans öppna webbplats.</li>
+<li><strong>grapeminds.eu</strong> (valfritt). Bara om du själv lagt in en egen API-nyckel i Inställningar: vinets namn skickas för att slå upp druva, region och liknande.</li>
+<li><strong>Apple Maps.</strong> Sökning efter adresser och butiker.</li>
+</ul>
 
-    <h2>Dina rättigheter</h2>
-    <p>
-      Radera appen från din enhet för att ta bort all lokalt sparad data.
-      Eftersom listor och platsdata lagras i ditt eget iCloud-konto (inte hos
-      oss), har du redan full kontroll över den via dina egna Apple-
-      inställningar.
-    </p>
+<h2>Delning</h2>
+<p>Delar du en lista eller en receptsamling sker det med Apples egen CloudKit-delning. De du bjuder in får tillgång till just det du delat, inget annat. Du kan sluta dela när som helst under Delad med.</p>
 
-    <h2>Kontakt</h2>
-    <div class="card">
-      <p style="margin-top: 0;">
-        Frågor om den här policyn eller om din data — hör gärna av dig.
-      </p>
-      <a class="email-button" href="mailto:dennis@lodh.se">Skicka e-post</a>
-    </div>
+<h2>Kraschrapporter</h2>
+<p>Om du har valt att dela analysdata med apputvecklare i iPhones inställningar kan Apple skicka anonyma kraschrapporter till utvecklaren. Appen har ingen egen statistik eller analys.</p>
 
-    <footer>
-      © 2026
-    </footer>
-  </div>
+<h2>Barn</h2>
+<p>Appen riktar sig inte särskilt till barn och samlar inte in uppgifter om någon.</p>
+
+<h2>Ta bort din data</h2>
+<ul>
+<li>Ta bort listor, recept och annat direkt i appen. Det tas då bort på alla dina enheter.</li>
+<li>All appens data i iCloud kan tas bort under <em>Inställningar → [ditt namn] → iCloud → Hantera lagring → ListMy</em>. <strong>Det går inte att ångra.</strong></li>
+<li>Delade listor och samlingar som du äger slutar delas när du tar bort dem.</li>
+</ul>
+
+<h2>Dina rättigheter</h2>
+<p>Eftersom utvecklaren inte samlar in eller lagrar uppgifter om dig finns det inget hos utvecklaren att lämna ut, rätta eller radera. Har du frågor är du välkommen att höra av dig. Du har också rätt att lämna klagomål till Integritetsskyddsmyndigheten (IMY).</p>
+
+<h2>Ändringar</h2>
+<p>Ändras policyn uppdateras datumet ovan. Större ändringar beskrivs också i appens versionsinformation.</p>
+
+<h2>Kontakt</h2>
+<p>Dennis Lodh, Sverige<br><a href="mailto:dennis@lodh.se">dennis@lodh.se</a></p>
+
+<footer>© 2026 Dennis Lodh · <a href="mailto:dennis@lodh.se">dennis@lodh.se</a></footer>
+</div>
 </body>
 </html>
