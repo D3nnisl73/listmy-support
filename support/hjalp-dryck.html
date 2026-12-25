@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListMy — Dryck och vin</title>
+<style>
+  :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 96px; }
+  header { margin-bottom:40px; }
+  .lang { float:right; font-size:14px; }
+  .lang a { color:var(--sage-green); }
+  .logotype { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:42px; color:var(--deep-green); margin:0; }
+  .logotype a { color:inherit; text-decoration:none; }
+  .tagline { margin:6px 0 0; color:var(--sage-green); font-size:16px; }
+  h1 { font-size:26px; color:var(--deep-green); margin:0 0 4px; }
+  .updated { color:var(--sage-green); font-size:14px; margin:0 0 24px; }
+  h2 { font-size:20px; color:var(--deep-green); margin:40px 0 10px; }
+  h3 { font-size:16px; color:var(--deep-green); margin:24px 0 4px; }
+  p, li { font-size:16px; }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--route-gray); }
+  th { color:var(--deep-green); }
+  .card { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:20px 22px; margin:20px 0; }
+  .btn { display:inline-block; background:var(--deep-green); color:#fff; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600; }
+  a { color:var(--deep-green); }
+  .lead { font-size:18px; color:var(--ink); }
+  .ui { background:#fff; border:1px solid var(--route-gray); border-radius:6px; padding:0 5px; font-size:.92em; white-space:nowrap; }
+  ol.steps { list-style:none; counter-reset:step; padding:0; margin:16px 0; }
+  ol.steps li { counter-increment:step; position:relative; padding:0 0 18px 48px; }
+  ol.steps li::before { content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--deep-green); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  ol.steps li strong { display:block; color:var(--deep-green); }
+  ol.steps li span { display:block; }
+  .box { border-radius:12px; padding:14px 16px; margin:18px 0; background:#fff; border-left:5px solid var(--sage-green); }
+  .box.note { border-left-color:var(--route-gray); }
+  .box.warn { border-left-color:var(--amber); }
+  .box-label { display:block; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--sage-green); margin-bottom:2px; }
+  .box.warn .box-label { color:#B8692A; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:16px 0; }
+  .tile { background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px; font-size:15px; }
+  .tile b { display:block; color:var(--deep-green); margin-bottom:4px; }
+  details { background:#fff; border:1px solid var(--route-gray); border-radius:10px; padding:10px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; color:var(--deep-green); }
+  details p { margin:8px 0 2px; }
+  .guides { display:grid; gap:10px; margin:16px 0; }
+  .guide { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); }
+  .guide:hover { border-color:var(--sage-green); }
+  .guide .ico { font-size:26px; }
+  .guide b { display:block; color:var(--deep-green); }
+  .guide small { color:var(--sage-green); font-size:14px; }
+  .pager { display:flex; justify-content:space-between; gap:12px; margin-top:48px; padding-top:20px; border-top:1px solid var(--route-gray); font-size:15px; }
+  .crumbs { font-size:14px; margin-bottom:16px; }
+  .crumbs a { color:var(--sage-green); }
+  .nav { margin-top:14px; display:flex; gap:18px; font-size:15px; }
+  .nav a { color:var(--sage-green); text-decoration:none; font-weight:600; }
+  .hero { font-size:30px; line-height:1.25; color:var(--deep-green); margin:8px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:28px 0; }
+  .feature { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:18px 20px; }
+  .feature b { display:block; color:var(--deep-green); font-size:17px; margin-bottom:4px; }
+  .feature p { margin:0; font-size:15px; }
+  footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
+  @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="lang"><a href="/en/support/" hreflang="en">English</a></span>
+  <p class="logotype"><a href="/">ListMy</a></p>
+  <p class="tagline">Inköpslistan som vet var du är</p>
+  <nav class="nav"><a href="/">Appen</a><a href="/support/">Support</a><a href="/privacy.html">Integritet</a></nav>
+</header>
+<p class="crumbs"><a href="./">Support</a> › Guider › Dryck och vin</p><h1>🍷 Dryck och vin</h1><p class="updated">Drinkar, barskåp, vinkällare och vintips.</p>
+<p class="lead">Under Dryck samlar du allt som hör till glaset: dina drinkrecept, flaskorna i barskåpet, vinerna i källaren och vintips du vill komma ihåg. Dryck ingår i receptdelen.</p>
+
+<div class="grid">
+  <div class="tile"><b>🍸 Drinkar</b>Dina drinkrecept, i samlingar och mappar.</div>
+  <div class="tile"><b>🥃 Barskåp</b>Flaskorna du har hemma — och vad du kan blanda.</div>
+  <div class="tile"><b>🍷 Vinkällare</b>Viner du äger, med antal och drickfönster.</div>
+  <div class="tile"><b>📝 Vintips</b>Viner du vill komma ihåg eller köpa.</div>
+</div>
+
+<h2>Hämta en dryck från butiken — snabbast</h2>
+<ol class="steps"><li><strong>Öppna produkten</strong><span>På butikens webbplats eller i butikskedjans app.</span></li><li><strong>Dela till ListMy</strong><span>Tryck på Dela → <span class="ui">ListMy</span>. Namn, bild, smak, Passar till, sockerhalt, pris och land hämtas.</span></li><li><strong>Välj var den hamnar</strong><span>Vintips, Vinkällaren — eller för sprit, öl och cider — Barskåpet.</span></li></ol>
+<div class="box tip"><span class="box-label">Tips</span>Inne i appen kan du skriva in butikens varunummer på vinet och öppna produkten i sortimentet. Varunumret står på hyllkanten och på produktens sida.</div>
+
+<h2>Barskåpet</h2>
+<ul>
+<li>Lägg in flaskor för hand, genom att skanna dem eller dela dem från butikens sida.</li>
+<li><strong>Kan blandas nu</strong> visar drinkar du kan göra med det du har. <strong>Saknar en eller två</strong> visar vad som nästan går.</li>
+<li>Markera en flaska som <span class="ui">Nästan slut</span> — den visas överst med <span class="ui">Lägg på listan</span>.</li>
+</ul>
+
+<h2>Vinkällaren</h2>
+<ul>
+<li>Vinerna visas per vintyp med antal flaskor (×2).</li>
+<li><strong>Drick nu</strong> och <strong>Snart för gammalt</strong> bygger på vinets drickfönster.</li>
+<li><span class="ui">Åtgärder</span> → <span class="ui">Källaren</span> visar antal flaskor, viner och källarens värde.</li>
+</ul>
+
+<h2>Vin till maten</h2>
+<p>På ett recept visas viner ur Vintips och Vinkällaren som passar, utifrån huvudingrediensen och butikens <em>Passar till</em>. På ett vins sida visas recept som passar.</p>
+
+<h2>Sortera och filtrera</h2>
+<p><span class="ui">Åtgärder</span> → <span class="ui">Filtrera</span>: Passar till, land, pris, sötma och eko. <span class="ui">Åtgärder</span> → <span class="ui">Sortera</span>: senast tillagd, alfabetiskt, och under Fler sorteringar pris, sockerhalt, fyllighet, strävhet och fruktsyra. Aktiva filter syns överst och tas bort med krysset.</p>
+
+<details><summary>Kan jag uppdatera ett vin med nytt pris?</summary><p>Ja. Redigera vinet och skriv in det nya priset. Din egen anteckning ändras inte.</p></details><details><summary>Hur fyller jag i ett vin utan butikens sida?</summary><p>Fota etiketten eller skanna streckkoden. Med en egen nyckel för vinuppslag i <span class="ui">Inställningar</span> → <span class="ui">Recept och näring</span> fylls producent, region och druva i automatiskt.</p></details><details><summary>Kan jag dela mina drinkar?</summary><p>Ja, en hel drinksamling — precis som receptsamlingar. Se sidan om att dela.</p></details>
+<div class="pager"><a href="hjalp-recept.html">← Recept, Matsedel och Skafferi</a><a href="hjalp-dela.html">Dela, iCloud och felsökning →</a></div>
+<footer>© 2026 ListMy · <a href="mailto:info@listmy.se">info@listmy.se</a></footer>
+</div>
+</body>
+</html>

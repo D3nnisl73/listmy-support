@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ListMy — Support</title>
+<title>ListMy — Inköpslistan som vet var du är</title>
 <style>
   :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
   * { box-sizing:border-box; }
@@ -54,6 +54,13 @@
   .pager { display:flex; justify-content:space-between; gap:12px; margin-top:48px; padding-top:20px; border-top:1px solid var(--route-gray); font-size:15px; }
   .crumbs { font-size:14px; margin-bottom:16px; }
   .crumbs a { color:var(--sage-green); }
+  .nav { margin-top:14px; display:flex; gap:18px; font-size:15px; }
+  .nav a { color:var(--sage-green); text-decoration:none; font-weight:600; }
+  .hero { font-size:30px; line-height:1.25; color:var(--deep-green); margin:8px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:28px 0; }
+  .feature { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:18px 20px; }
+  .feature b { display:block; color:var(--deep-green); font-size:17px; margin-bottom:4px; }
+  .feature p { margin:0; font-size:15px; }
   footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
   @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
 </style>
@@ -61,35 +68,29 @@
 <body>
 <div class="wrap">
 <header>
-  <span class="lang"><a href="en/" hreflang="en">English</a></span>
-  <p class="logotype"><a href="./">ListMy</a></p>
+  <span class="lang"><a href="/en/" hreflang="en">English</a></span>
+  <p class="logotype"><a href="/">ListMy</a></p>
   <p class="tagline">Inköpslistan som vet var du är</p>
+  <nav class="nav"><a href="/">Appen</a><a href="/support/">Support</a><a href="/privacy.html">Integritet</a></nav>
 </header>
 
-<div class="card">
-<h2 style="margin-top:0">Kontakta support</h2>
-<p>Frågor, fel eller förslag på funktioner — hör gärna av dig. Vi svarar normalt inom ett par dagar. Skriv gärna vilken iPhone och iOS-version du har.</p>
-<p><a class="btn" href="mailto:listmy@lodh.se?subject=ListMy%20support">Skicka e-post</a></p>
+<h1 class="hero">Handla, laga, njut. Allt i en lista.</h1>
+<p class="lead">ListMy är inköpslistan som påminner dig när du är nära rätt butik. Med recept, matsedel, skafferi och vinkällare hänger hela veckans mat ihop.</p>
+<p><a class="btn" href="https://apps.apple.com/se/app/id6812497081">Hämta i App Store</a></p>
+<div class="features">
+<div class="feature"><b>Påminnelse vid butiken</b><p>Välj dina butikskedjor. När du är nära en butik med varor kvar på listan får du en påminnelse.</p></div>
+<div class="feature"><b>Dela listan</b><p>Handla tillsammans. Ändringarna syns direkt hos alla, och ni ser vem som tar vad.</p></div>
+<div class="feature"><b>Recept från webben och Instagram</b><p>Spara ett recept med Dela och lägg ingredienserna i listan med ett tryck.</p></div>
+<div class="feature"><b>Matsedel och skafferi</b><p>Planera veckan, se vad som redan finns hemma och vad som snart går ut.</p></div>
+<div class="feature"><b>Vinkällare och vin till maten</b><p>Håll koll på dina flaskor och få förslag på vin som passar middagen.</p></div>
+<div class="feature"><b>Inget konto, ingen reklam</b><p>Allt sparas på din telefon och i ditt eget iCloud.</p></div>
 </div>
-<p>Fler svar finns i appen under <strong>Inställningar → Hjälp och iCloud → Hjälp</strong>.</p>
+<div class="card">
+<h2 style="margin-top:0">Gratis att ladda ner</h2>
+<p>Inköpslistorna är alltid gratis. Recept, Matsedel, Skafferi och Dryck ingår i ListMy Plus, som du kan prova gratis i 14 dagar.</p>
+</div>
 
-<h2>Guider</h2><p>Lär dig vad ListMy kan göra — en guide per del av appen.</p><div class="guides"><a class="guide" href="hjalp-kom-igang.html"><span class="ico">🚀</span><span><b>Kom igång</b><small>Fem minuter som gör att ListMy påminner dig på rätt ställe.</small></span></a><a class="guide" href="hjalp-listor.html"><span class="ico">🛒</span><span><b>Listor och påminnelser</b><small>Skriv listan en gång — få den när du står vid butiken.</small></span></a><a class="guide" href="hjalp-recept.html"><span class="ico">🍲</span><span><b>Recept, Matsedel och Skafferi</b><small>Från receptet du hittar till varorna i korgen.</small></span></a><a class="guide" href="hjalp-dryck.html"><span class="ico">🍷</span><span><b>Dryck och vin</b><small>Drinkar, barskåp, vinkällare och vintips.</small></span></a><a class="guide" href="hjalp-dela.html"><span class="ico">👥</span><span><b>Dela, iCloud och felsökning</b><small>Handla tillsammans och få det att fungera.</small></span></a></div>
-
-<h2>Vanliga frågor</h2>
-<h3>Jag får inga påminnelser vid butiken. Vad gör jag?</h3>
-<p>Kontrollera att ListMy har platsbehörigheten <strong>Alltid</strong> under Inställningar → Integritet och säkerhet → Platstjänster → ListMy, att <strong>Exakt plats</strong> är på och att notiser är tillåtna. Kontrollera också att varan är kopplad till en butikskedja eller butik som du har valt i appen.</p>
-<h3>Hur delar jag en lista med familjen?</h3>
-<p>Öppna listan → Åtgärder → Dela med person. Ni redigerar sedan samma lista tillsammans, och ändringarna synkas via iCloud.</p>
-<h3>Kan jag dela alla mina recept på en gång?</h3>
-<p>Ja. I Recept: Åtgärder → Slå ihop samlingar. Varje samling blir en mapp i en samling, och sedan delar du bara den.</p>
-<h3>Hur sparar jag ett recept från en webbsida eller Instagram?</h3>
-<p>Tryck på Dela i Safari eller Instagram och välj ListMy. Fungerar det inte från en app kan du kopiera texten och välja Klistra in recepttext.</p>
-<h3>Jag har köpt Recept och Dryck men ser dem inte.</h3>
-<p>Gå till Inställningar → Recept och näring → Återställ köp. Var inloggad med samma Apple-konto som när du köpte.</p>
-<h3>Hur tar jag bort min data?</h3>
-<p>Ta bort listor och recept i appen. All appens data i iCloud kan tas bort under Inställningar → [ditt namn] → iCloud → Hantera lagring → ListMy. Det går inte att ångra. Läs mer i <a href="privacy.html">integritetspolicyn</a>.</p>
-
-<footer>© 2026 ListMy · <a href="mailto:listmy@lodh.se">listmy@lodh.se</a></footer>
+<footer>© 2026 ListMy · <a href="mailto:info@listmy.se">info@listmy.se</a></footer>
 </div>
 </body>
 </html>

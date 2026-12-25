@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ListMy — Support</title>
+<title>ListMy — The shopping list that knows where you are</title>
 <style>
   :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
   * { box-sizing:border-box; }
@@ -54,6 +54,13 @@
   .pager { display:flex; justify-content:space-between; gap:12px; margin-top:48px; padding-top:20px; border-top:1px solid var(--route-gray); font-size:15px; }
   .crumbs { font-size:14px; margin-bottom:16px; }
   .crumbs a { color:var(--sage-green); }
+  .nav { margin-top:14px; display:flex; gap:18px; font-size:15px; }
+  .nav a { color:var(--sage-green); text-decoration:none; font-weight:600; }
+  .hero { font-size:30px; line-height:1.25; color:var(--deep-green); margin:8px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:28px 0; }
+  .feature { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:18px 20px; }
+  .feature b { display:block; color:var(--deep-green); font-size:17px; margin-bottom:4px; }
+  .feature p { margin:0; font-size:15px; }
   footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
   @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
 </style>
@@ -61,33 +68,29 @@
 <body>
 <div class="wrap">
 <header>
-  <span class="lang"><a href="../" hreflang="sv">Svenska</a></span>
-  <p class="logotype"><a href="./">ListMy</a></p>
+  <span class="lang"><a href="/" hreflang="sv">Svenska</a></span>
+  <p class="logotype"><a href="/en/">ListMy</a></p>
   <p class="tagline">The shopping list that knows where you are</p>
+  <nav class="nav"><a href="/en/">The app</a><a href="/en/support/">Support</a><a href="/en/privacy.html">Privacy</a></nav>
 </header>
 
-<div class="card">
-<h2 style="margin-top:0">Contact support</h2>
-<p>Questions, bugs or feature ideas — we'd love to hear from you. We usually reply within a couple of days. Please include your iPhone model and iOS version.</p>
-<p><a class="btn" href="mailto:listmy@lodh.se?subject=ListMy%20support">Send email</a></p>
+<h1 class="hero">Shop, cook, enjoy. All in one list.</h1>
+<p class="lead">ListMy is the shopping list that reminds you when you're near the right store. With recipes, meal plans, pantry and wine cellar, the whole week's food fits together.</p>
+<p><a class="btn" href="https://apps.apple.com/se/app/id6812497081">Get it on the App Store</a></p>
+<div class="features">
+<div class="feature"><b>Reminders at the store</b><p>Choose your store chains. When you're near a store with items left on your list, you get a reminder.</p></div>
+<div class="feature"><b>Share the list</b><p>Shop together. Changes show up for everyone right away, and you see who's getting what.</p></div>
+<div class="feature"><b>Recipes from the web and Instagram</b><p>Save a recipe with Share and put the ingredients on your list with one tap.</p></div>
+<div class="feature"><b>Meal plan and pantry</b><p>Plan the week and see what you already have at home and what expires soon.</p></div>
+<div class="feature"><b>Wine cellar and wine for dinner</b><p>Keep track of your bottles and get wine that suits the meal.</p></div>
+<div class="feature"><b>No account, no ads</b><p>Everything is stored on your phone and in your own iCloud.</p></div>
 </div>
-<p>More answers are in the app under <strong>Settings → Help and iCloud → Help</strong>.</p>
+<div class="card">
+<h2 style="margin-top:0">Free to download</h2>
+<p>Shopping lists are always free. Recipes, Meal plan, Pantry and Drinks are part of ListMy Plus, which you can try free for 14 days.</p>
+</div>
 
-<h2>Frequently asked questions</h2>
-<h3>I don't get reminders at the store. What should I do?</h3>
-<p>Make sure ListMy has the location permission <strong>Always</strong> under Settings → Privacy &amp; Security → Location Services → ListMy, that <strong>Precise Location</strong> is on, and that notifications are allowed. Also check that the item is linked to a store chain or store you've selected in the app.</p>
-<h3>How do I share a list with my family?</h3>
-<p>Open the list → Actions → Share with person. You then edit the same list together, and changes sync through iCloud.</p>
-<h3>Can I share all my recipes at once?</h3>
-<p>Yes. In Recipes: Actions → Merge collections. Each collection becomes a folder in one collection, and then you share just that one.</p>
-<h3>How do I save a recipe from a website or Instagram?</h3>
-<p>Tap Share in Safari or Instagram and choose ListMy. If it doesn't work from an app, copy the text and choose Paste recipe text.</p>
-<h3>I bought Recipes and Drinks but can't see them.</h3>
-<p>Go to Settings → Recipes and nutrition → Restore purchase. Make sure you're signed in with the same Apple Account you bought with.</p>
-<h3>How do I delete my data?</h3>
-<p>Delete lists and recipes in the app. All of the app's data in iCloud can be deleted under Settings → [your name] → iCloud → Manage Storage → ListMy. This cannot be undone. Read more in the <a href="privacy.html">privacy policy</a>.</p>
-
-<footer>© 2026 ListMy · <a href="mailto:listmy@lodh.se">listmy@lodh.se</a></footer>
+<footer>© 2026 ListMy · <a href="mailto:info@listmy.se">info@listmy.se</a></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListMy — Dela, iCloud och felsökning</title>
+<style>
+  :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 96px; }
+  header { margin-bottom:40px; }
+  .lang { float:right; font-size:14px; }
+  .lang a { color:var(--sage-green); }
+  .logotype { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:42px; color:var(--deep-green); margin:0; }
+  .logotype a { color:inherit; text-decoration:none; }
+  .tagline { margin:6px 0 0; color:var(--sage-green); font-size:16px; }
+  h1 { font-size:26px; color:var(--deep-green); margin:0 0 4px; }
+  .updated { color:var(--sage-green); font-size:14px; margin:0 0 24px; }
+  h2 { font-size:20px; color:var(--deep-green); margin:40px 0 10px; }
+  h3 { font-size:16px; color:var(--deep-green); margin:24px 0 4px; }
+  p, li { font-size:16px; }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--route-gray); }
+  th { color:var(--deep-green); }
+  .card { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:20px 22px; margin:20px 0; }
+  .btn { display:inline-block; background:var(--deep-green); color:#fff; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600; }
+  a { color:var(--deep-green); }
+  .lead { font-size:18px; color:var(--ink); }
+  .ui { background:#fff; border:1px solid var(--route-gray); border-radius:6px; padding:0 5px; font-size:.92em; white-space:nowrap; }
+  ol.steps { list-style:none; counter-reset:step; padding:0; margin:16px 0; }
+  ol.steps li { counter-increment:step; position:relative; padding:0 0 18px 48px; }
+  ol.steps li::before { content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--deep-green); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  ol.steps li strong { display:block; color:var(--deep-green); }
+  ol.steps li span { display:block; }
+  .box { border-radius:12px; padding:14px 16px; margin:18px 0; background:#fff; border-left:5px solid var(--sage-green); }
+  .box.note { border-left-color:var(--route-gray); }
+  .box.warn { border-left-color:var(--amber); }
+  .box-label { display:block; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--sage-green); margin-bottom:2px; }
+  .box.warn .box-label { color:#B8692A; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:16px 0; }
+  .tile { background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px; font-size:15px; }
+  .tile b { display:block; color:var(--deep-green); margin-bottom:4px; }
+  details { background:#fff; border:1px solid var(--route-gray); border-radius:10px; padding:10px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; color:var(--deep-green); }
+  details p { margin:8px 0 2px; }
+  .guides { display:grid; gap:10px; margin:16px 0; }
+  .guide { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); }
+  .guide:hover { border-color:var(--sage-green); }
+  .guide .ico { font-size:26px; }
+  .guide b { display:block; color:var(--deep-green); }
+  .guide small { color:var(--sage-green); font-size:14px; }
+  .pager { display:flex; justify-content:space-between; gap:12px; margin-top:48px; padding-top:20px; border-top:1px solid var(--route-gray); font-size:15px; }
+  .crumbs { font-size:14px; margin-bottom:16px; }
+  .crumbs a { color:var(--sage-green); }
+  .nav { margin-top:14px; display:flex; gap:18px; font-size:15px; }
+  .nav a { color:var(--sage-green); text-decoration:none; font-weight:600; }
+  .hero { font-size:30px; line-height:1.25; color:var(--deep-green); margin:8px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:28px 0; }
+  .feature { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:18px 20px; }
+  .feature b { display:block; color:var(--deep-green); font-size:17px; margin-bottom:4px; }
+  .feature p { margin:0; font-size:15px; }
+  footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
+  @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="lang"><a href="/en/support/" hreflang="en">English</a></span>
+  <p class="logotype"><a href="/">ListMy</a></p>
+  <p class="tagline">Inköpslistan som vet var du är</p>
+  <nav class="nav"><a href="/">Appen</a><a href="/support/">Support</a><a href="/privacy.html">Integritet</a></nav>
+</header>
+<p class="crumbs"><a href="./">Support</a> › Guider › Dela, iCloud och felsökning</p><h1>👥 Dela, iCloud och felsökning</h1><p class="updated">Handla tillsammans och få det att fungera.</p>
+<p class="lead">Dela listor och recept med familjen, så handlar och planerar ni tillsammans. Allt synkas via iCloud — inget konto, ingen egen server.</p>
+
+<h2>Dela en lista</h2>
+<ol class="steps"><li><strong>Öppna listan</strong><span><span class="ui">Åtgärder</span> → <span class="ui">Dela med person</span>.</span></li><li><strong>Skicka inbjudan</strong><span>Välj Meddelanden, e-post eller kopiera länken. Den du bjuder in öppnar länken på sin iPhone med ListMy installerad.</span></li><li><strong>Handla tillsammans</strong><span>Ni ser samma lista. Ändringar syns hos den andra efter en kort stund.</span></li></ol>
+<div class="box note"><span class="box-label">Bra att veta</span><span class="ui">Dela som text</span> skickar bara en kopia av listan — den uppdateras inte.</div>
+
+<h2>Dela recept och drinkar</h2>
+<p>Du delar en hel samling: håll in samlingen → <span class="ui">Dela med person</span>. Den du delar med kan se och lägga till recept.</p>
+<ol class="steps"><li><strong>Vill du dela allt?</strong><span><span class="ui">Mat</span> → <span class="ui">Recept</span> → <span class="ui">Åtgärder</span> → <span class="ui">Slå ihop samlingar</span>. Varje samling blir en mapp i en samling.</span></li><li><strong>Dela den samlingen</strong><span>Nu räcker en enda delning. Recepten behåller Matsedeln, taggar och Har lagat.</span></li></ol>
+<div class="box warn"><span class="box-label">Viktigt</span>Slår du ihop en samling du redan delar förlorar de du delar med den gamla samlingen — dela den nya med dem när den är klar.</div>
+
+<h2>Vad betyder pricken på 👥?</h2>
+<table>
+<thead><tr><th>Du ser</th><th>Det betyder</th></tr></thead>
+<tbody>
+<tr><td>Ingen prick</td><td>Allt är synkat.</td></tr>
+<tr><td>Gul klocka</td><td>Synkar, eller väntar på att någon svarar på inbjudan.</td></tr>
+<tr><td>Gul varning</td><td>En enhet ligger efter.</td></tr>
+<tr><td>Röd</td><td>Delningen fungerar inte — öppna <span class="ui">Delad med</span> för att laga den.</td></tr>
+</tbody>
+</table>
+
+<h2>Om delningen krånglar</h2>
+<details><summary>Det står att delningen inte finns längre</summary><p>Öppna <span class="ui">Delad med</span> och välj <span class="ui">Gör odelad</span>, och dela sedan på nytt. Allt innehåll finns kvar och en ny inbjudan skickas.</p></details><details><summary>Den andra ser inte ändringarna</summary><p>Kontrollera att ni båda har senaste versionen av ListMy, är inloggade i iCloud och har internet. Synken tar ibland en liten stund.</p></details><details><summary>Hur slutar jag dela?</summary><p>Tryck på 👥 vid namnet → <span class="ui">Delad med</span> → <span class="ui">Sluta dela</span>. Allt finns kvar hos dig.</p></details>
+
+<h2>iCloud och dina uppgifter</h2>
+<ul>
+<li>Allt sparas i <strong>ditt eget iCloud</strong> och synkas mellan dina enheter med samma Apple-konto.</li>
+<li><span class="ui">Inställningar</span> → <span class="ui">Hjälp och iCloud</span> visar ungefär hur mycket appen sparar.</li>
+<li>Läs mer i <a href="/privacy.html">integritetspolicyn</a>.</li>
+</ul>
+<div class="box warn"><span class="box-label">Viktigt</span>Radera inte appen för att lösa ett problem — kontakta oss hellre. All data i iCloud kan tas bort under telefonens Inställningar → [ditt namn] → iCloud → Hantera lagring → ListMy, och det går inte att ångra.</div>
+
+<h2>Köpet</h2>
+<details><summary>Jag har köpt men ser inte Mat och Dryck</summary><p><span class="ui">Inställningar</span> → <span class="ui">Recept och näring</span> → <span class="ui">Återställ köp</span>. Var inloggad med samma Apple-konto som när du köpte.</p></details>
+<div class="pager"><a href="hjalp-dryck.html">← Dryck och vin</a><a href="./">Alla guider</a></div>
+<footer>© 2026 ListMy · <a href="mailto:info@listmy.se">info@listmy.se</a></footer>
+</div>
+</body>
+</html>
