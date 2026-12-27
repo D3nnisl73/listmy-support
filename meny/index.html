@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Drinkar</title>
+<style>
+  /* listmy.se/meny/ — drinkmenyn från ListMy (QR-koden på drinkmenyn och i festläget). Hela menyn ligger efter # i länken
+     (rå DEFLATE + base64url av JSON, se PartyDrinkLink i PartyPrintViews.swift); inget skickas till någon server. */
+  :root { color-scheme: light; }
+  body { margin: 0; background: #ECE7DA; font-family: Georgia, "Times New Roman", serif; color: #1E2A22; -webkit-text-size-adjust: 100%; }
+  main { max-width: 520px; margin: 0 auto; min-height: 100vh; background: #FBF8F1; padding: 34px 26px 40px; box-sizing: border-box; }
+  .kicker { font-family: -apple-system, system-ui, sans-serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #6B2E3A; text-align: center; }
+  h1 { margin: 6px 0 4px; font-weight: 500; font-style: italic; font-size: 44px; text-align: center; }
+  .rule { width: 60px; height: 1px; background: #6B2E3A; margin: 0 auto 18px; }
+  .drink { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E6E0D2; }
+  .drink svg { flex: none; width: 52px; height: 68px; }
+  .name { font-weight: 700; font-size: 20px; }
+  .desc { font-style: italic; font-size: 15px; color: #4A524A; margin-top: 2px; }
+  .free { text-align: center; font-style: italic; color: #4A524A; margin-top: 18px; font-size: 16px; }
+  .made { text-align: center; font-family: -apple-system, system-ui, sans-serif; font-size: 11px; color: #8E978E; margin-top: 26px; }
+  .made a { color: inherit; }
+  .error { text-align: center; color: #4A524A; font-style: italic; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main id="m"><p class="error" id="wait">…</p></main>
+<script>
+(function () {
+  const T = {
+    sv: { kicker: "I baren ikväll", title: "Drinkar", free: "Alkoholfritt: ", made: "Gjord med", bad: "Menyn kunde inte läsas. Skanna QR-koden igen." },
+    en: { kicker: "At the bar tonight", title: "Drinks", free: "Alcohol-free: ", made: "Made with", bad: "The menu couldn't be read. Scan the QR code again." }
+  };
+  const m = document.getElementById("m");
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function shade(hex, amt) {
+    const n = parseInt(hex, 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    const f = amt >= 0 ? v => Math.round(v + (255 - v) * amt) : v => Math.round(v * (1 + amt));
+    return "#" + c.map(f).map(v => v.toString(16).padStart(2, "0")).join("");
+  }
+
+  // Samma glas som appen (DrinkGlassView): [glas, vätska, stjälk, fyllnadens topp/botten/vänster/höger, kanten för garneringen]
+  const G = {
+    r: { g: "M28 60H92L88 142H32Z", f: "M30.5 82H89.5L87.2 139H32.8Z", s: "", t: 82, b: 139, l: 33, rr: 87, rim: [84, 62] },
+    m: { g: "M16 36H104L60 98Z", f: "M24 44H96L60 92Z", s: "M60 98V146M38 148H82", t: 44, b: 92, l: 30, rr: 90, rim: [96, 38] },
+    c: { g: "M18 48Q60 122 102 48Z", f: "M24 55Q60 114 96 55Z", s: "M60 85V146M38 148H82", t: 55, b: 82, l: 32, rr: 88, rim: [96, 50] },
+    h: { g: "M38 24H82L80 146H40Z", f: "M39.3 46H80.7L79.5 143H40.5Z", s: "", t: 46, b: 143, l: 42, rr: 78, rim: [78, 26] },
+    w: { g: "M31 22C28 76 40 104 60 104C80 104 92 76 89 22Z", f: "M31 50C31.5 84 43 100 60 100C77 100 88.5 84 89 50Z", s: "M60 104V146M38 148H82", t: 50, b: 96, l: 38, rr: 82, rim: [84, 26] },
+    s: { g: "M40 80H80L77 144H43Z", f: "M42 94H78L75.5 140H44.5Z", s: "", t: 94, b: 140, l: 46, rr: 74, rim: [76, 82] }
+  };
+  let uid = 0;
+  function glass(kind, hex, garnish, flags) {
+    const k = G[kind] || G.r, id = "d" + (uid++);
+    const [rx, ry] = k.rim;
+    let x = `<svg viewBox="-6 -10 132 172" aria-hidden="true"><defs>
+      <linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(hex, .28)}"/><stop offset="1" stop-color="${shade(hex, -.32)}"/></linearGradient>
+      <linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient>
+      <clipPath id="${id}c"><path d="${k.f}"/></clipPath></defs>
+      <ellipse cx="60" cy="150" rx="30" ry="4" fill="#000" opacity=".12"/>
+      <path d="${k.g}" fill="url(#${id}g)"/><path d="${k.f}" fill="url(#${id}l)"/><g clip-path="url(#${id}c)">`;
+    if (flags.includes("f")) {
+      x += `<rect x="0" y="${k.t - 1}" width="120" height="7" fill="${flags.includes("k") ? "#D9B98C" : "#F6F1E4"}"/>`;
+      if (flags.includes("k")) [-10, 0, 10].forEach(d => x += `<ellipse cx="${60 + d}" cy="${k.t + 3}" rx="4.5" ry="2.2" fill="#3B2418"/>`);
+    }
+    if (flags.includes("i")) {
+      const c = kind === "h" ? 15 : 21, w = k.rr - k.l;
+      const spots = kind === "h" ? [[.12, .06, -10], [.5, .26, 12], [.18, .5, 4]] : [[.1, -.12, -12], [.48, 0, 10]];
+      spots.forEach(([fx, fy, a]) => {
+        const px = k.l + (w - c) * fx * 1.6, py = k.t + (k.b - k.t) * fy;
+        x += `<rect x="${px}" y="${py}" width="${c}" height="${c}" rx="3.5" fill="#fff" opacity=".5" transform="rotate(${a} ${px + c / 2} ${py + c / 2})"/>`;
+      });
+    }
+    if (flags.includes("b")) {
+      [[.2, .7, 1.6], [.65, .55, 1.3], [.45, .85, 1.2], [.8, .8, 1.6], [.3, .4, 1.1], [.55, .3, 1]].forEach(([fx, fy, r]) =>
+        x += `<circle cx="${k.l + (k.rr - k.l) * fx}" cy="${k.t + (k.b - k.t) * fy}" r="${r}" fill="#fff" opacity=".8"/>`);
+    }
+    x += `</g><path d="${k.g}" fill="none" stroke="#8E9C93" stroke-width="1.6"/>`;
+    if (k.s) x += `<path d="${k.s}" stroke="#8E9C93" stroke-width="2.6" stroke-linecap="round"/>`;
+    const wheel = (o, i) => `<circle cx="${rx}" cy="${ry}" r="13" fill="#${o}"/><circle cx="${rx}" cy="${ry}" r="10.4" fill="#${i}"/>` +
+      `<path d="M${rx - 10} ${ry}H${rx + 10}M${rx} ${ry - 10}V${ry + 10}M${rx - 7} ${ry - 7}L${rx + 7} ${ry + 7}M${rx + 7} ${ry - 7}L${rx - 7} ${ry + 7}" stroke="#${o}" stroke-width="1" opacity=".7"/>`;
+    const leaf = (px, py, a) => `<path transform="translate(${px} ${py}) rotate(${a})" d="M0 0Q-9 -9 0 -16Q9 -9 0 0Z" fill="#3E8A4E"/>`;
+    switch (garnish) {
+      case "o": x += wheel("F08A2E", "F9C15A"); break;
+      case "l": x += wheel("E8C93A", "F7EB9A"); break;
+      case "i": x += wheel("6E9E3A", "C8E08A"); break;
+      case "g": x += `<path d="M${rx - 13} ${ry - 5}A14 14 0 0 1 ${rx + 13} ${ry - 5}Z" fill="#E8776B"/><path d="M${rx - 10} ${ry - 5}A11 11 0 0 1 ${rx + 10} ${ry - 5}Z" fill="#FBD3CC"/>`; break;
+      case "m": x += leaf(rx - 6, ry + 6, -25) + leaf(rx - 2, ry + 6, 20); break;
+      case "c": x += `<path d="M${rx} ${ry + 2}Q${rx + 2} ${ry - 10} ${rx + 10} ${ry - 16}" stroke="#5A7A3A" stroke-width="1.6" fill="none"/><ellipse cx="${rx}" cy="${ry + 3.5}" rx="7" ry="6.5" fill="#B0122E"/>`; break;
+      case "v": x += `<path d="M70 30L48 74" stroke="#8A6A3A" stroke-width="1.6"/><ellipse cx="58" cy="62.5" rx="6" ry="4.5" fill="#7A8A2E"/><circle cx="58" cy="62" r="2" fill="#B8322E"/>`; break;
+    }
+    return x + "</svg>";
+  }
+
+  async function read() {
+    const hash = location.hash.slice(1);
+    if (!hash) throw new Error("no menu");
+    const b64 = hash.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((hash.length + 3) % 4);
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return JSON.parse(await new Response(stream).text());
+  }
+
+  read().then(menu => {
+    const t = T[menu.l] || T.sv;
+    document.documentElement.lang = menu.l === "en" ? "en" : "sv";
+    document.title = (menu.t ? menu.t + " · " : "") + t.title;
+    let html = `<div class="kicker">${menu.t ? esc(menu.t) + " · " : ""}${t.kicker}</div><h1>${t.title}</h1><div class="rule"></div>`;
+    (menu.d || []).forEach(([name, desc, kind, hex, garnish, flags]) => {
+      html += `<div class="drink">${glass(kind, /^[0-9A-Fa-f]{6}$/.test(hex) ? hex : "D9A25A", garnish || "", flags || "")}<div><div class="name">${esc(name)}</div><div class="desc">${esc(desc)}</div></div></div>`;
+    });
+    if (menu.a) html += `<div class="free">${t.free}${esc(menu.a)}</div>`;
+    html += `<div class="made">${t.made} <a href="https://listmy.se/">ListMy</a></div>`;
+    m.innerHTML = html;
+  }).catch(() => {
+    const en = (navigator.language || "").startsWith("en");
+    m.innerHTML = `<p class="error">${(en ? T.en : T.sv).bad}</p>`;
+  });
+})();
+</script>
+</body>
+</html>
