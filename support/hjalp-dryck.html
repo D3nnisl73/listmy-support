@@ -33,7 +33,7 @@
   ol.steps li { counter-increment:step; position:relative; padding:0 0 18px 48px; }
   ol.steps li::before { content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--deep-green); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
   ol.steps li strong { display:block; color:var(--deep-green); }
-  ol.steps li span { display:block; }
+  ol.steps li > span { display:block; }
   .box { border-radius:12px; padding:14px 16px; margin:18px 0; background:#fff; border-left:5px solid var(--sage-green); }
   .box.note { border-left-color:var(--route-gray); }
   .box.warn { border-left-color:var(--amber); }
@@ -68,7 +68,7 @@
 <body>
 <div class="wrap">
 <header>
-  <span class="lang"><a href="/en/support/" hreflang="en">English</a></span>
+  <span class="lang"><a href="/en/support/guide-drinks.html" hreflang="en">English</a></span>
   <p class="logotype"><a href="/">ListMy</a></p>
   <p class="tagline">Inköpslistan som vet var du är</p>
   <nav class="nav"><a href="/">Appen</a><a href="/support/">Support</a><a href="/privacy.html">Integritet</a></nav>
