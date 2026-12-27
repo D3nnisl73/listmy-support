@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListMy — Get started</title>
+<style>
+  :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 96px; }
+  header { margin-bottom:40px; }
+  .lang { float:right; font-size:14px; }
+  .lang a { color:var(--sage-green); }
+  .logotype { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:42px; color:var(--deep-green); margin:0; }
+  .logotype a { color:inherit; text-decoration:none; }
+  .tagline { margin:6px 0 0; color:var(--sage-green); font-size:16px; }
+  h1 { font-size:26px; color:var(--deep-green); margin:0 0 4px; }
+  .updated { color:var(--sage-green); font-size:14px; margin:0 0 24px; }
+  h2 { font-size:20px; color:var(--deep-green); margin:40px 0 10px; }
+  h3 { font-size:16px; color:var(--deep-green); margin:24px 0 4px; }
+  p, li { font-size:16px; }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--route-gray); }
+  th { color:var(--deep-green); }
+  .card { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:20px 22px; margin:20px 0; }
+  .btn { display:inline-block; background:var(--deep-green); color:#fff; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600; }
+  a { color:var(--deep-green); }
+  .lead { font-size:18px; color:var(--ink); }
+  .ui { background:#fff; border:1px solid var(--route-gray); border-radius:6px; padding:0 5px; font-size:.92em; white-space:nowrap; }
+  ol.steps { list-style:none; counter-reset:step; padding:0; margin:16px 0; }
+  ol.steps li { counter-increment:step; position:relative; padding:0 0 18px 48px; }
+  ol.steps li::before { content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--deep-green); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  ol.steps li strong { display:block; color:var(--deep-green); }
+  ol.steps li > span { display:block; }
+  .box { border-radius:12px; padding:14px 16px; margin:18px 0; background:#fff; border-left:5px solid var(--sage-green); }
+  .box.note { border-left-color:var(--route-gray); }
+  .box.warn { border-left-color:var(--amber); }
+  .box-label { display:block; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--sage-green); margin-bottom:2px; }
+  .box.warn .box-label { color:#B8692A; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:16px 0; }
+  .tile { background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px; font-size:15px; }
+  .tile b { display:block; color:var(--deep-green); margin-bottom:4px; }
+  details { background:#fff; border:1px solid var(--route-gray); border-radius:10px; padding:10px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; color:var(--deep-green); }
+  details p { margin:8px 0 2px; }
+  .guides { display:grid; gap:10px; margin:16px 0; }
+  .guide { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); }
+  .guide:hover { border-color:var(--sage-green); }
+  .guide .ico { font-size:26px; }
+  .guide b { display:block; color:var(--deep-green); }
+  .guide small { color:var(--sage-green); font-size:14px; }
+  .pager { display:flex; justify-content:space-between; gap:12px; margin-top:48px; padding-top:20px; border-top:1px solid var(--route-gray); font-size:15px; }
+  .crumbs { font-size:14px; margin-bottom:16px; }
+  .crumbs a { color:var(--sage-green); }
+  .nav { margin-top:14px; display:flex; gap:18px; font-size:15px; }
+  .nav a { color:var(--sage-green); text-decoration:none; font-weight:600; }
+  .hero { font-size:30px; line-height:1.25; color:var(--deep-green); margin:8px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:28px 0; }
+  .feature { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:18px 20px; }
+  .feature b { display:block; color:var(--deep-green); font-size:17px; margin-bottom:4px; }
+  .feature p { margin:0; font-size:15px; }
+  footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
+  @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="lang"><a href="/support/hjalp-kom-igang.html" hreflang="sv">Svenska</a></span>
+  <p class="logotype"><a href="/en/">ListMy</a></p>
+  <p class="tagline">The shopping list that knows where you are</p>
+  <nav class="nav"><a href="/en/">The app</a><a href="/en/support/">Support</a><a href="/en/privacy.html">Privacy</a></nav>
+</header>
+<p class="crumbs"><a href="./">Support</a> › Guides › Get started</p><h1>🚀 Get started</h1><p class="updated">Five minutes that make ListMy remind you in the right place.</p>
+<p class="lead">ListMy is the shopping list that knows where you are. You write the list at home — the app reminds you when you pass a store where you can buy it. This page takes you through the settings that make it work.</p>
+
+<h2>What ListMy can help you with</h2>
+<div class="grid">
+  <div class="tile"><b>🛒 Lists</b>Write, share and check off — sorted in the order you walk through the store.</div>
+  <div class="tile"><b>📍 Reminders</b>A notification when you're near a store that has what you need.</div>
+  <div class="tile"><b>🍲 Food</b>Save recipes from the web and Instagram, plan the week and keep track of the pantry.</div>
+  <div class="tile"><b>🍷 Drinks</b>Cocktails, bar cabinet, wine cellar and wine tips in one place.</div>
+</div>
+<div class="box note"><span class="box-label">Good to know</span>Lists and reminders are free. Recipes, Meal plan, Pantry and Drinks are part of ListMy Plus — try it free for 14 days. The price in your country is shown in the App Store.</div>
+
+<h2>Five steps to get started</h2>
+<p>The guide in the app takes you through the steps the first time. If you skipped something, do it like this:</p>
+<ol class="steps"><li><strong>Choose the store chains you shop at</strong><span><span class="ui">Settings</span> → <span class="ui">Chains you shop at</span> → choose a category, for example Groceries, and turn on the chains. The app finds the nearest stores by itself, within about 3 km.</span></li><li><strong>Add home and work address</strong><span><span class="ui">Settings</span> → <span class="ui">Stores and reminders</span> → <span class="ui">Home address</span> (and Work address). Under <span class="ui">More places</span> you can add, for example, a summer house.</span></li><li><strong>Allow location – Always</strong><span>Reminders come even when the app is closed, but only if your iPhone allows it: the phone's <span class="ui">Settings</span> → <span class="ui">ListMy</span> → <span class="ui">Location</span> → <span class="ui">Always</span> and <span class="ui">Precise Location</span> on.</span></li><li><strong>Allow notifications</strong><span>Answer Allow when the app asks. Change it later in the phone's Settings → ListMy → Notifications.</span></li><li><strong>Write your first list</strong><span>On Lists: type the name in the field at the bottom and tap the arrow. Open the list and type the items — several at once is fine.</span></li></ol>
+<div class="box tip"><span class="box-label">Tip</span>The pantry is on from the start. It lets the app know what you already have at home and show recipes you can cook now. Turn it off in <span class="ui">Settings</span> → <span class="ui">Meal plan and pantry</span> if you don't want to use it.</div>
+
+<h2>Finding your way around the app</h2>
+<table>
+<thead><tr><th>Tab</th><th>What you'll find there</th></tr></thead>
+<tbody>
+<tr><td>Lists</td><td>Your shopping lists and reminders.</td></tr>
+<tr><td>Food</td><td>Recipes, Meal plan and Pantry.</td></tr>
+<tr><td>Drinks</td><td>Cocktails, Bar Cabinet, Wine cellar and Wine tips.</td></tr>
+<tr><td>Settings</td><td>Stores, addresses, appearance, language and Help.</td></tr>
+</tbody>
+</table>
+<div class="box note"><span class="box-label">Good to know</span>Almost everything you can do in a view is under the <span class="ui">Actions</span> button. Can't find something — start there.</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Can I see the guide again?</summary><p>Yes: <span class="ui">Settings</span> → <span class="ui">Help and iCloud</span> → <span class="ui">Show the guide again</span>. Your choices don't change.</p></details><details><summary>Do I need to create an account?</summary><p>No. Everything is stored in your own iCloud and synced between your devices with the same Apple Account.</p></details><details><summary>Where is the help in the app?</summary><p><span class="ui">Settings</span> → <span class="ui">Help and iCloud</span> → <span class="ui">Help</span>.</p></details><details><summary>Which countries are supported?</summary><p>Store chains are available for several countries. The country is chosen from where you are, and you can change it in <span class="ui">Settings</span> → <span class="ui">Stores and reminders</span> → <span class="ui">Country for stores</span>. The app is in English and Swedish.</p></details>
+<div class="pager"><span></span><a href="guide-lists.html">Lists and reminders →</a></div>
+<footer>© 2026 ListMy · <a href="mailto:info@listmy.se">info@listmy.se</a></footer>
+</div>
+</body>
+</html>

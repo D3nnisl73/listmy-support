@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListMy — Recipes, Meal plan and Pantry</title>
+<style>
+  :root { --paper:#F7F4EC; --deep-green:#2C4E3B; --sage-green:#3E6B52; --amber:#E2954B; --route-gray:#C7BFA6; --ink:#3A362E; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+  .wrap { max-width:680px; margin:0 auto; padding:64px 24px 96px; }
+  header { margin-bottom:40px; }
+  .lang { float:right; font-size:14px; }
+  .lang a { color:var(--sage-green); }
+  .logotype { font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:42px; color:var(--deep-green); margin:0; }
+  .logotype a { color:inherit; text-decoration:none; }
+  .tagline { margin:6px 0 0; color:var(--sage-green); font-size:16px; }
+  h1 { font-size:26px; color:var(--deep-green); margin:0 0 4px; }
+  .updated { color:var(--sage-green); font-size:14px; margin:0 0 24px; }
+  h2 { font-size:20px; color:var(--deep-green); margin:40px 0 10px; }
+  h3 { font-size:16px; color:var(--deep-green); margin:24px 0 4px; }
+  p, li { font-size:16px; }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--route-gray); }
+  th { color:var(--deep-green); }
+  .card { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:20px 22px; margin:20px 0; }
+  .btn { display:inline-block; background:var(--deep-green); color:#fff; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600; }
+  a { color:var(--deep-green); }
+  .lead { font-size:18px; color:var(--ink); }
+  .ui { background:#fff; border:1px solid var(--route-gray); border-radius:6px; padding:0 5px; font-size:.92em; white-space:nowrap; }
+  ol.steps { list-style:none; counter-reset:step; padding:0; margin:16px 0; }
+  ol.steps li { counter-increment:step; position:relative; padding:0 0 18px 48px; }
+  ol.steps li::before { content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--deep-green); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  ol.steps li strong { display:block; color:var(--deep-green); }
+  ol.steps li > span { display:block; }
+  .box { border-radius:12px; padding:14px 16px; margin:18px 0; background:#fff; border-left:5px solid var(--sage-green); }
+  .box.note { border-left-color:var(--route-gray); }
+  .box.warn { border-left-color:var(--amber); }
+  .box-label { display:block; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--sage-green); margin-bottom:2px; }
+  .box.warn .box-label { color:#B8692A; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:16px 0; }
+  .tile { background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px; font-size:15px; }
+  .tile b { display:block; color:var(--deep-green); margin-bottom:4px; }
+  details { background:#fff; border:1px solid var(--route-gray); border-radius:10px; padding:10px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; color:var(--deep-green); }
+  details p { margin:8px 0 2px; }
+  .guides { display:grid; gap:10px; margin:16px 0; }
+  .guide { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--route-gray); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); }
+  .guide:hover { border-color:var(--sage-green); }
+  .guide .ico { font-size:26px; }
+  .guide b { display:block; color:var(--deep-green); }
+  .guide small { color:var(--sage-green); font-size:14px; }
+  .pager { display:flex; justify-content:space-between; gap:12px; margin-top:48px; padding-top:20px; border-top:1px solid var(--route-gray); font-size:15px; }
+  .crumbs { font-size:14px; margin-bottom:16px; }
+  .crumbs a { color:var(--sage-green); }
+  .nav { margin-top:14px; display:flex; gap:18px; font-size:15px; }
+  .nav a { color:var(--sage-green); text-decoration:none; font-weight:600; }
+  .hero { font-size:30px; line-height:1.25; color:var(--deep-green); margin:8px 0 12px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:28px 0; }
+  .feature { background:#fff; border:1px solid var(--route-gray); border-radius:14px; padding:18px 20px; }
+  .feature b { display:block; color:var(--deep-green); font-size:17px; margin-bottom:4px; }
+  .feature p { margin:0; font-size:15px; }
+  footer { margin-top:64px; font-size:14px; color:var(--sage-green); }
+  @media (max-width:520px) { table, thead, tbody, tr, th, td { display:block; } thead { display:none; } td { border:none; padding:2px 0; } tr { border-bottom:1px solid var(--route-gray); padding:10px 0; } td:first-child { font-weight:600; color:var(--deep-green); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="lang"><a href="/support/hjalp-recept.html" hreflang="sv">Svenska</a></span>
+  <p class="logotype"><a href="/en/">ListMy</a></p>
+  <p class="tagline">The shopping list that knows where you are</p>
+  <nav class="nav"><a href="/en/">The app</a><a href="/en/support/">Support</a><a href="/en/privacy.html">Privacy</a></nav>
+</header>
+<p class="crumbs"><a href="./">Support</a> › Guides › Recipes, Meal plan and Pantry</p><h1>🍲 Recipes, Meal plan and Pantry</h1><p class="updated">From the recipe you find to the groceries in your basket.</p>
+<p class="lead">Save the recipes you find, plan the week and buy only what's missing. Recipes, Meal plan and Pantry are unlocked with ListMy Plus in <span class="ui">Settings</span> → <span class="ui">Recipes and nutrition</span>.</p>
+
+<h2>Save a recipe</h2>
+<p>There are four ways — choose the one that suits you:</p>
+<table>
+<thead><tr><th>From</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td>Safari or a recipe site</td><td>Tap Share → <span class="ui">ListMy</span>. Ingredients, instructions and photo are fetched.</td></tr>
+<tr><td>Instagram</td><td>Share the post to ListMy. If the text doesn't come along: copy the text first and tap <span class="ui">Paste</span> next to Recipe text.</td></tr>
+<tr><td>A cookbook</td><td><span class="ui">Food</span> → <span class="ui">Recipes</span> → <span class="ui">Actions</span> → <span class="ui">Photograph recipe</span>.</td></tr>
+<tr><td>Text or your own</td><td><span class="ui">Food</span> → <span class="ui">Recipes</span> → <span class="ui">Actions</span> → <span class="ui">Paste text</span> or <span class="ui">Write it yourself</span>.</td></tr>
+</tbody>
+</table>
+<div class="box tip"><span class="box-label">Tip</span>Recipes in another language can be translated with one tap. The original is kept.</div>
+
+<h2>Keep things tidy</h2>
+<ol class="steps"><li><strong>Collections</strong><span>Like cookbooks: <span class="ui">Food</span> → <span class="ui">Recipes</span> → <span class="ui">Actions</span> → <span class="ui">New collection</span>.</span></li><li><strong>Folders</strong><span>Divide a collection, for example Dinner, Baking, Sauces: open the collection → <span class="ui">Actions</span> → <span class="ui">New folder</span>. Put recipes in a folder with <span class="ui">Select</span> → <span class="ui">Folder</span>.</span></li><li><strong>Search</strong><span>Pull down to search by name or ingredient.</span></li><li><strong>Tags</strong><span>Your own labels such as Christmas or Birthday, under the recipe's name. Before a holiday, what you've tagged shows at the top.</span></li></ol>
+
+<h2>Cook the food</h2>
+<ul>
+<li><strong>To the shopping list:</strong> open the recipe and put the ingredients on a list. You untick what you already have.</li>
+<li><strong>Cooking mode:</strong> one step at a time in large text, with timers, and the screen stays on.</li>
+<li><strong>Calories and nutrition:</strong> tap the calories in the recipe. The estimate uses a food composition database with Swedish food names, so it works best with Swedish ingredient names.</li>
+</ul>
+
+<h2>Plan the week with the Meal plan</h2>
+<ol class="steps"><li><strong>Add meals</strong><span>In the recipe: <span class="ui">⋯</span> → <span class="ui">Plan meal</span>, or <span class="ui">Food</span> → <span class="ui">Meal plan</span> and + on a free day.</span></li><li><strong>Choose which meals</strong><span>Only dinner is chosen from the start. Add breakfast and lunch in the <span class="ui">Meals to plan</span> menu.</span></li><li><strong>Create the weekly shop</strong><span>Tap <span class="ui">Create weekly shop</span>. The same item from several recipes is combined — 2 dl and 1 dl of cream becomes 3 dl — and you review the list before anything is added.</span></li></ol>
+
+<h2>The pantry — what do you have at home?</h2>
+<p>The pantry lets the app show recipes you can cook now, and helps you avoid buying things you already have.</p>
+<ol class="steps"><li><strong>Fill it up</strong><span>Type in the field at the bottom, preferably with amounts: <em>“1 l milk, 500 g mince, 6 eggs”</em>.</span></li><li><strong>After shopping</strong><span>Check off in the shopping list and tap <span class="ui">To the pantry</span> — the items are moved over with their amounts.</span></li><li><strong>When you've cooked</strong><span>In the recipe: <span class="ui">⋯</span> → <span class="ui">Deduct from pantry</span>. You see what's left.</span></li></ol>
+<div class="box note"><span class="box-label">Good to know</span><span class="ui">Can cook now</span> shows recipes you can make with what you have at home, and <span class="ui">Missing one or two</span> recipes where you only need to buy one or two things. Spices count as at home.</div>
+<div class="pager"><a href="guide-lists.html">← Lists and reminders</a><a href="guide-drinks.html">Drinks and wine →</a></div>
+<footer>© 2026 ListMy · <a href="mailto:info@listmy.se">info@listmy.se</a></footer>
+</div>
+</body>
+</html>
