@@ -22,6 +22,17 @@
   .made { text-align: center; font-family: -apple-system, system-ui, sans-serif; font-size: 11px; color: #8E978E; margin-top: 26px; }
   .made a { color: inherit; }
   .error { text-align: center; color: #4A524A; font-style: italic; margin-top: 40px; }
+  /* Festens bakgrund ("b", 1.1.1): menyn ligger på ett ljust kort ovanpå, som i festläget. Utan "b" som förut. */
+  body.themed main { position: relative; z-index: 1; min-height: 0; margin: 22px auto 28px; width: calc(100% - 32px); border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+  body.themed .made { color: #6B726B; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  body.t-forest { background: radial-gradient(ellipse at 50% 30%, #2C4636, #1A2A20 60%, #121D16) fixed; }
+  body.t-wine { background: radial-gradient(ellipse at 50% 30%, #5A2230, #3A1420 60%, #24090F) fixed; }
+  body.t-paper { background: #E9E3D4; }
+  body.t-night { background: radial-gradient(ellipse at 50% 30%, #3A3226, #241E16 60%, #15110B) fixed; }
+  body.t-midnight { background: radial-gradient(ellipse at 50% 30%, #1F2A4A, #121A33 55%, #0A0F1F) fixed; }
+  body.t-champagne { background: radial-gradient(ellipse at 50% 25%, #F6E7B8, #E5C77A 45%, #B88A3A) fixed; }
+  body.t-fireworks { background: #0B0B10; }
 </style>
 </head>
 <body>
@@ -103,8 +114,48 @@
     return JSON.parse(await new Response(stream).text());
   }
 
+  // Gnistor (midnight), bubblor (champagne) och fyrverkerier (fireworks) — samma som i festläget. Stilla med Reducera rörelse.
+  function effects(theme) {
+    if (!["midnight", "champagne", "fireworks"].includes(theme)) return;
+    const c = document.createElement("canvas"); c.id = "fx"; document.body.prepend(c);
+    const g = c.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rnd = (i, s) => { const x = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return x - Math.floor(x); };
+    function draw(time) {
+      const w = c.width = innerWidth * devicePixelRatio, h = c.height = innerHeight * devicePixelRatio, d = devicePixelRatio;
+      g.clearRect(0, 0, w, h);
+      if (theme === "midnight") {
+        for (let i = 0; i < 90; i++) {
+          const a = .45 + .55 * (.5 + .5 * Math.sin(time * (.6 + rnd(i, 4) * 1.4) + rnd(i, 5) * 6.28));
+          g.fillStyle = rnd(i, 6) > .35 ? `rgba(226,195,90,${a})` : `rgba(244,230,181,${a})`;
+          g.beginPath(); g.arc(rnd(i, 1) * w, rnd(i, 2) * h, (.8 + rnd(i, 3) * 2.2) * d, 0, 6.29); g.fill();
+        }
+      } else if (theme === "champagne") {
+        g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 1.4 * d;
+        for (let i = 0; i < 30; i++) {
+          const side = rnd(i, 1) < .5 ? rnd(i, 2) * .12 : .88 + rnd(i, 2) * .12, travel = h + 40 * d;
+          const y = h + 20 * d - ((time * (18 + rnd(i, 3) * 30) * d + rnd(i, 4) * travel) % travel);
+          g.beginPath(); g.arc(side * w + Math.sin(time * .8 + i) * 6 * d, y, (2 + rnd(i, 5) * 6) * d, 0, 6.29); g.stroke();
+        }
+      } else {
+        const cols = ["226,195,90", "214,92,110", "120,170,220", "240,240,240"];
+        [[.15, .12, .22], [.85, .1, .18], [.86, .9, .16], [.12, .88, .15]].forEach(([fx, fy, fr], k) => {
+          const period = 3.2 + k * .7, p = still ? .55 : ((time + k * 1.3) % period) / period;
+          const r = fr * Math.min(w, h) * (.35 + .65 * Math.min(1, p * 1.6)), fade = p < .6 ? 1 : Math.max(0, 1 - (p - .6) / .4);
+          const cx = fx * w, cy = fy * h, rays = 18 + k * 2;
+          g.strokeStyle = `rgba(${cols[k]},${.85 * fade})`; g.lineWidth = 1.6 * d; g.lineCap = "round"; g.beginPath();
+          for (let j = 0; j < rays; j++) { const an = j / rays * 6.283 + k; g.moveTo(cx + Math.cos(an) * r * .3, cy + Math.sin(an) * r * .3); g.lineTo(cx + Math.cos(an) * r, cy + Math.sin(an) * r); }
+          g.stroke();
+        });
+      }
+      if (!still) requestAnimationFrame(ms => draw(ms / 1000));
+    }
+    draw(0);
+  }
+
   read().then(menu => {
     const t = T[menu.l] || T.sv;
+    const themes = ["forest", "wine", "paper", "night", "midnight", "champagne", "fireworks"];
+    if (themes.includes(menu.b)) { document.body.classList.add("themed", "t-" + menu.b); effects(menu.b); }
     document.documentElement.lang = menu.l === "en" ? "en" : "sv";
     document.title = (menu.t ? menu.t + " · " : "") + t.title;
     let html = `<div class="kicker">${menu.t ? esc(menu.t) + " · " : ""}${t.kicker}</div><h1>${t.title}</h1><div class="rule"></div>`;
